@@ -11,5 +11,6 @@ fi
 printf 'export const CLIENT_ID = "%s";\n' "$id" > config.js
 url=http://127.0.0.1:8888/
 echo "CD Wallet on $url (Ctrl-C to stop)"
-(sleep 1 && open "$url") &
+# Chrome when it is installed: the Web Playback SDK is most reliable there.
+(sleep 1 && { open -a "Google Chrome" "$url" 2>/dev/null || open "$url"; }) &
 exec python3 -m http.server 8888 --bind 127.0.0.1

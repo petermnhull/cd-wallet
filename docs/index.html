@@ -179,7 +179,42 @@
         border: 1px solid rgb(255 255 255 / 0.08);
       }
       .shot {
-        margin: 1.5rem 0;
+        margin: 1.5rem 0 0;
+      }
+      /* The platform toggle is the app's own tabs (Ui.kt KindTabs): a pill on panel for the selected one. */
+      .platforms {
+        display: flex;
+        gap: 0.5rem;
+        margin: 1.25rem 0 1.5rem;
+      }
+      .platforms button {
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--muted);
+        background: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.4rem 0.95rem;
+        cursor: pointer;
+      }
+      .platforms button:hover {
+        color: var(--fg);
+      }
+      .platforms button[aria-selected="true"] {
+        background: var(--panel);
+        color: var(--fg);
+      }
+      .platforms button:focus-visible {
+        outline: 2px solid var(--ice);
+        outline-offset: 2px;
+      }
+      /* Without JavaScript both platforms show, one after the other. */
+      [role="tabpanel"] + [role="tabpanel"] {
+        margin-top: 2.5rem;
+      }
+      .platforms:not([hidden]) ~ [role="tabpanel"] {
+        margin-top: 0;
       }
       .caption {
         font-size: 0.85rem;
@@ -292,8 +327,6 @@
           <ul>
             <li><a href="#what">What it is</a></li>
             <li><a href="#install">Install</a></li>
-            <li><a href="#mac">Mac</a></li>
-            <li><a href="#lock-screen">Lock screen</a></li>
           </ul>
         </nav>
       </header>
@@ -328,7 +361,7 @@
         <section id="what" aria-labelledby="what-title">
           <h2 id="what-title">What is it?</h2>
           <p>
-            A tiny Android app for people who just want to listen to music. It
+            A tiny app for people who just want to listen to music. It
             shows the albums, songs, artists and playlists you’ve already saved,
             with album art and simple playback controls.
           </p>
@@ -353,112 +386,116 @@
             </div>
           </div>
           <p class="muted">
-            You need Spotify Premium and the Spotify app installed. CD Wallet
-            controls it in the background, so you never have to open it.
+            You need Spotify Premium. On Android, CD Wallet controls the Spotify
+            app in the background, so you never have to open it. On a Mac it
+            plays the music itself.
           </p>
         </section>
 
         <hr />
 
         <section id="install" aria-labelledby="install-title">
-          <h2 id="install-title">Install on Android</h2>
-          <p class="muted">
-            CD Wallet isn’t on the Play Store. You build it once on your
-            computer and it stays on your phone like any other app.
-          </p>
-          <ol class="steps">
-            <li>
-              Install
-              <a href="https://developer.android.com/studio">Android Studio</a>
-              and download the
-              <a href="https://github.com/petermnhull/cd-wallet">source code</a>.
-            </li>
-            <li>
-              Create an app on the
-              <a href="https://developer.spotify.com/dashboard">Spotify developer dashboard</a>:
-              <ul>
-                <li>Redirect URI <code>shelf://callback</code></li>
-                <li>Tick <strong>Web API</strong> and <strong>Android</strong></li>
-                <li>
-                  Package <code>com.peterhull.shelf</code> and your debug SHA-1,
-                  which the README explains how to get
-                </li>
-                <li>Add your Spotify email under User Management</li>
-              </ul>
-            </li>
-            <li>
-              Add the app’s Client ID to <code>local.properties</code> as
-              <code>spotify.clientId=…</code>
-            </li>
-            <li>
-              Download <code>spotify-app-remote-release-0.8.0.aar</code> from
-              <a href="https://github.com/spotify/android-sdk/releases">Spotify’s Android SDK</a>
-              into <code>app/libs/</code>.
-            </li>
-            <li>
-              On your phone, turn on Developer options (tap
-              <em>Build number</em> seven times in Settings → About phone), then
-              <em>USB debugging</em> or <em>Wireless debugging</em>.
-            </li>
-            <li>Open the project in Android Studio, pick your phone and press Run.</li>
-            <li>
-              In the Spotify app, turn off <em>Autoplay</em> under Settings →
-              Playback, so it stops when your album ends.
-            </li>
-            <li>
-              When CD Wallet asks to send notifications, tap <em>Allow</em>.
-              That’s its player on the lock screen and in the notification
-              shade.
-            </li>
-          </ol>
-        </section>
+          <h2 id="install-title">Install</h2>
+          <div class="platforms" role="tablist" aria-label="Platform" hidden>
+            <button role="tab" id="tab-android" aria-controls="android" aria-selected="true">Android</button>
+            <button role="tab" id="tab-mac" aria-controls="mac" aria-selected="false" tabindex="-1">Mac</button>
+          </div>
 
-        <hr />
+          <div role="tabpanel" id="android" aria-labelledby="tab-android">
+            <p class="muted">
+              CD Wallet isn’t on the Play Store. You build it once on your
+              computer and it stays on your phone like any other app.
+            </p>
+            <ol class="steps">
+              <li>
+                Install <a href="https://developer.android.com/studio">Android Studio</a>,
+                download the <a href="https://github.com/petermnhull/cd-wallet">source code</a>,
+                and put <code>spotify-app-remote-release-0.8.0.aar</code> from
+                <a href="https://github.com/spotify/android-sdk/releases">Spotify’s Android SDK</a>
+                in <code>app/libs/</code>.
+              </li>
+              <li>
+                Create an app on the
+                <a href="https://developer.spotify.com/dashboard">Spotify developer dashboard</a>:
+                <ul>
+                  <li>Redirect URI <code>shelf://callback</code></li>
+                  <li>Tick <strong>Web API</strong> and <strong>Android</strong></li>
+                  <li>
+                    Package <code>com.peterhull.shelf</code> and your debug SHA-1,
+                    which the README explains how to get
+                  </li>
+                  <li>Add your Spotify email under User Management</li>
+                </ul>
+              </li>
+              <li>
+                Add the app’s Client ID to <code>local.properties</code> as
+                <code>spotify.clientId=…</code>
+              </li>
+              <li>
+                On your phone, turn on Developer options (tap <em>Build number</em>
+                seven times in Settings → About phone) and <em>USB debugging</em>
+                or <em>Wireless debugging</em>. Then open the project in Android
+                Studio, pick your phone and press Run.
+              </li>
+              <li>
+                In the Spotify app, turn off <em>Autoplay</em> under Settings →
+                Playback, so it stops when your album ends. When CD Wallet asks
+                to send notifications, tap <em>Allow</em> for its lock-screen
+                player.
+              </li>
+            </ol>
+            <p class="muted" id="lock-screen">
+              While music plays, the lock screen shows two players: CD Wallet’s
+              and Spotify’s. Android doesn’t let apps hide the player of the app
+              making the sound, so Spotify’s stays. Use either.
+            </p>
+          </div>
 
-        <section id="mac" aria-labelledby="mac-title">
-          <h2 id="mac-title">On a Mac</h2>
-          <p class="muted">
-            The same library in its own Chrome window. It plays the music
-            itself, so the Spotify app can stay closed.
-          </p>
-          <figure class="shot">
-            <img
-              src="screenshots/mac.jpg"
-              width="1000"
-              height="1125"
-              loading="lazy"
-              alt="CD Wallet in a Mac window: the Albums tab with ten albums and cover art, page 1 of 3, and Undertow by The Harbour Lights playing at the bottom"
-            />
-          </figure>
-          <ol class="steps">
-            <li>
-              In the Spotify developer app from step 2 above, add the redirect
-              URI <code>http://127.0.0.1:8888/</code> and tick
-              <strong>Web Playback SDK</strong>.
-            </li>
-            <li>
-              With its Client ID in <code>local.properties</code>, run
-              <code>web/serve.sh</code> from the source code.
-            </li>
-            <li>
-              In Chrome, choose ⋮ → <em>Cast, save and share</em> →
-              <em>Install page as app</em> for a Dock icon. It opens without
-              <code>serve.sh</code> from then on.
-            </li>
-          </ol>
-        </section>
-
-        <hr />
-
-        <section id="lock-screen" aria-labelledby="lock-title">
-          <h2 id="lock-title">Lock screen</h2>
-          <p>
-            While music plays you’ll see two players: CD Wallet’s, which opens
-            CD Wallet when tapped, and Spotify’s, which opens Spotify. Android
-            doesn’t let apps hide the player of the app that’s actually making
-            the sound, so Spotify’s stays. Swipe between them, or just use the
-            one in front.
-          </p>
+          <div role="tabpanel" id="mac" aria-labelledby="tab-mac">
+            <p class="muted">
+              CD Wallet runs as an app in Chrome. You set it up once and it
+              stays in your Dock like any other app.
+            </p>
+            <ol class="steps">
+              <li>
+                Install <a href="https://www.google.com/chrome/">Chrome</a> and
+                download the <a href="https://github.com/petermnhull/cd-wallet">source code</a>.
+              </li>
+              <li>
+                Create an app on the
+                <a href="https://developer.spotify.com/dashboard">Spotify developer dashboard</a>,
+                or add to your Android one:
+                <ul>
+                  <li>Redirect URI <code>http://127.0.0.1:8888/</code></li>
+                  <li>Tick <strong>Web API</strong> and <strong>Web Playback SDK</strong></li>
+                  <li>Add your Spotify email under User Management</li>
+                </ul>
+              </li>
+              <li>
+                Add the app’s Client ID to <code>local.properties</code> as
+                <code>spotify.clientId=…</code>
+              </li>
+              <li>
+                Run <code>web/serve.sh</code> in Terminal. It opens CD Wallet in
+                Chrome.
+              </li>
+              <li>
+                In Chrome, choose ⋮ → <em>Cast, save and share</em> →
+                <em>Install page as app</em>. CD Wallet gets a Dock icon and
+                opens without <code>serve.sh</code> from then on.
+              </li>
+            </ol>
+            <figure class="shot">
+              <img
+                src="screenshots/mac.jpg"
+                width="1000"
+                height="1125"
+                loading="lazy"
+                alt="CD Wallet in a Mac window: the Albums tab with ten albums and cover art, page 1 of 3, and Undertow by The Harbour Lights playing at the bottom"
+              />
+            </figure>
+            <p class="caption">Shown with a made-up demo library.</p>
+          </div>
         </section>
       </main>
 
@@ -472,5 +509,37 @@
         </p>
       </footer>
     </div>
+    <script>
+      // Android or Mac install steps. #mac and #android links pick one; Android is the default.
+      const tabs = [...document.querySelectorAll(".platforms [role=tab]")];
+      const panelIds = tabs.map((t) => t.getAttribute("aria-controls"));
+      function select(id) {
+        for (const tab of tabs) {
+          const on = tab.getAttribute("aria-controls") === id;
+          tab.setAttribute("aria-selected", on);
+          tab.tabIndex = on ? 0 : -1;
+          document.getElementById(tab.getAttribute("aria-controls")).hidden = !on;
+        }
+      }
+      function fromHash() {
+        const id = location.hash.slice(1);
+        if (panelIds.includes(id)) select(id);
+        else if (id === "lock-screen") select("android");
+      }
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => select(tab.getAttribute("aria-controls")));
+        tab.addEventListener("keydown", (e) => {
+          const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+          if (!step) return;
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          select(next.getAttribute("aria-controls"));
+          next.focus();
+        });
+      });
+      document.querySelector(".platforms").hidden = false;
+      select("android");
+      fromHash();
+      addEventListener("hashchange", fromHash);
+    </script>
   </body>
 </html>
