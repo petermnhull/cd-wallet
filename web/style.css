@@ -77,13 +77,20 @@ svg {
   flex: none;
 }
 
-/* One centred column: the finite list, not a dashboard. */
+/* One centred column: the finite list, not a dashboard. Below the minimum height the page scrolls rather than squash the rows. */
 main {
   height: 100%;
-  min-height: 520px;
+  min-height: 460px;
+  min-width: 260px;
   max-width: 720px;
   margin: 0 auto;
   padding: 12px 24px 8px;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-inline: 16px;
+  }
 }
 
 #login,
@@ -133,18 +140,41 @@ main {
   align-items: center;
 }
 
+/* In a narrow window the tabs scroll sideways rather than push the menu out, as in the Android app. */
 #tabs {
   flex: 1;
+  min-width: 0;
   display: flex;
   gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 #tabs button {
+  flex: none;
+  white-space: nowrap;
   padding: 6px 12px;
   border-radius: 999px;
   color: var(--muted);
   font-weight: 600;
   font-size: 0.9375rem;
+}
+
+@media (max-width: 420px) {
+  #tabs {
+    gap: 0;
+  }
+
+  #tabs button {
+    padding: 6px 8px;
+  }
+}
+
+/* Narrower still, a fade at the edge says there's another tab to scroll to. */
+@media (max-width: 340px) {
+  #tabs {
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  }
 }
 
 #tabs button:hover {
@@ -216,6 +246,23 @@ main {
 .bar-slot {
   margin: 8px 0;
   height: 56px;
+}
+
+/* A short window keeps all ten rows by tightening what's around them. */
+@media (max-height: 640px) {
+  :root {
+    --pager: 40px;
+  }
+
+  .bar-slot {
+    height: 44px;
+    margin: 6px 0;
+  }
+
+  #now .art {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .search {
@@ -307,6 +354,12 @@ main {
   grid-template-rows: repeat(10, minmax(0, 1fr));
 }
 
+/* Each row is a size container, so its text can follow its height (see the queries below). */
+.row,
+.track {
+  container-type: size;
+}
+
 .row {
   display: flex;
   align-items: center;
@@ -322,8 +375,33 @@ main {
   background: var(--panel);
 }
 
+.row .text {
+  line-height: 1.25;
+}
+
 .row .title {
   font-size: 1rem;
+}
+
+/* Too short for two lines (container sizes are the content box, inside the row padding): the subtitle joins the title's line, as in the Android app, and both shrink to fit. */
+@container (max-height: 34px) {
+  .row .text {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.6em;
+  }
+
+  .row .title {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: min(1rem, 76cqh);
+  }
+
+  .row .sub {
+    flex: 0 3 auto;
+    min-width: 0;
+    font-size: min(0.875rem, 70cqh);
+  }
 }
 
 .thumb {
@@ -344,6 +422,12 @@ main {
   align-items: center;
   gap: 16px;
   min-width: 0;
+}
+
+@container (max-height: 23px) {
+  .track > span {
+    font-size: 71cqh;
+  }
 }
 
 .track .n {
@@ -408,7 +492,15 @@ main {
   align-items: center;
   gap: 12px;
   padding: 8px 0;
+}
+
+#now .bar[data-action] {
   cursor: pointer;
+}
+
+/* Nothing playing yet: the same bar, quietly empty, so nothing moves when music starts. */
+#now .idle .title {
+  color: var(--muted);
 }
 
 #now .art {
@@ -418,14 +510,6 @@ main {
   background: var(--panel);
   object-fit: cover;
   flex: none;
-}
-
-.player-error {
-  margin: 0;
-  padding: 12px 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-  user-select: text;
 }
 
 #now .icon {
