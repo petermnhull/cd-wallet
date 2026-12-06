@@ -336,12 +336,26 @@ function renderMenu() {
   );
 }
 
+/** The bar is always there, empty until something plays, so starting music doesn't move anything. */
 function renderNowPlaying(np) {
-  els.now.hidden = !np && !player.error;
-  // Until something plays there's no bar, so say why playing failed where the bar would be.
+  const transport = (paused, enabled) => {
+    const off = enabled ? "" : " disabled";
+    return `<button class="icon" data-action="previous" aria-label="Previous"${off}>${icon("previous")}</button>
+       <button class="icon" data-action="toggle" aria-label="${paused ? "Play" : "Pause"}"${off}>${icon(paused ? "play" : "pause")}</button>
+       <button class="icon" data-action="next" aria-label="Next"${off}>${icon("next")}</button>`;
+  };
   if (!np) {
-    if (player.error) setHtml(els.now, `<div class="stitch"></div><p class="player-error">${esc(player.error)}</p>`);
-    return;
+    // Why playing failed, or is still starting, goes where the artist would be.
+    const note = player.error ?? "Choose an album, song or playlist";
+    return setHtml(
+      els.now,
+      `<div class="stitch"></div>
+       <div class="bar idle">
+         <span class="art"></span>
+         <div class="text"><div class="title">Nothing playing</div><div class="sub" title="${esc(note)}">${esc(note)}</div></div>
+         ${transport(true, false)}
+       </div>`,
+    );
   }
   setHtml(
     els.now,
@@ -349,9 +363,7 @@ function renderNowPlaying(np) {
      <div class="bar" data-action="album" title="Show this album's songs">
        ${np.art ? `<img class="art" src="${esc(np.art)}" alt="">` : `<span class="art"></span>`}
        <div class="text"><div class="title">${esc(np.title)}</div><div class="sub">${esc(np.artist)}</div></div>
-       <button class="icon" data-action="previous" aria-label="Previous">${icon("previous")}</button>
-       <button class="icon" data-action="toggle" aria-label="${np.paused ? "Play" : "Pause"}">${icon(np.paused ? "play" : "pause")}</button>
-       <button class="icon" data-action="next" aria-label="Next">${icon("next")}</button>
+       ${transport(np.paused, true)}
      </div>`,
   );
 }
