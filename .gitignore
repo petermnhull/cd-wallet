@@ -9,3 +9,4 @@ dist/
 .env
 *.aar
 *.apk
+web/config.js

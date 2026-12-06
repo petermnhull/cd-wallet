@@ -1,0 +1,433 @@
+/* The shared system from DESIGN.md: black nylon, one ice-blue accent, a dashed stitch. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --sans: "Archivo", system-ui, sans-serif;
+  --nylon: #141518;
+  --panel: #1f2125;
+  --fg: #e8eaee;
+  --muted: #9aa0aa;
+  --ice: #8fd3ff;
+  --stitch: #3a3d44;
+  --error: #ff9a9a;
+  --pager: 48px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--nylon);
+  color: var(--fg);
+  font: 400 1rem/1.4 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  flex: none;
+}
+
+/* One centred column: the finite list, not a dashboard. */
+main {
+  height: 100%;
+  min-height: 520px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 24px 8px;
+}
+
+#login,
+#library {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Login ---- */
+
+#login {
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.primary {
+  background: var(--fg);
+  color: var(--nylon);
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 10px 20px;
+}
+
+.error {
+  margin: 0;
+  max-width: 28rem;
+  min-height: 1.4em;
+  color: var(--error);
+  text-align: center;
+  user-select: text;
+}
+
+/* ---- Tabs and menu ---- */
+
+.top {
+  display: flex;
+  align-items: center;
+}
+
+#tabs {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+#tabs button {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+#tabs button:hover {
+  color: var(--fg);
+}
+
+#tabs button[aria-selected="true"] {
+  background: var(--panel);
+  color: var(--fg);
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--fg);
+  flex: none;
+}
+
+.icon:not(:disabled):hover {
+  background: var(--panel);
+}
+
+.icon.tonal {
+  background: var(--panel);
+}
+
+.menu-wrap {
+  position: relative;
+}
+
+#menu {
+  position: absolute;
+  right: 0;
+  top: 44px;
+  z-index: 1;
+  width: 240px;
+  padding: 8px 0;
+  background: var(--panel);
+  border: 1px solid var(--stitch);
+  border-radius: 6px;
+}
+
+#menu p {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+#menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#menu button:not(:disabled):hover {
+  background: var(--stitch);
+}
+
+/* ---- Search, or the artist / album being looked at ---- */
+
+.bar-slot {
+  margin: 8px 0;
+  height: 56px;
+}
+
+.search {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 14px;
+  border: 1px solid var(--stitch);
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+.search:focus-within {
+  border-color: var(--ice);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.header {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header .thumb {
+  width: 40px;
+  height: 40px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.title,
+.sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header .title {
+  font-weight: 600;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* ---- The list: ten row slots over a pager, and nothing scrolls ---- */
+
+#list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rows {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 0;
+  padding: 4px;
+  margin: 0 -4px;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--panel);
+}
+
+.row .title {
+  font-size: 1rem;
+}
+
+.thumb {
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--panel);
+  object-fit: cover;
+  flex: none;
+}
+
+.thumb.round {
+  border-radius: 50%;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.track .n {
+  width: 32px;
+  text-align: right;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.track.playing,
+.track.playing .n {
+  color: var(--ice);
+}
+
+.pager {
+  height: var(--pager);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.message {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  text-align: center;
+}
+
+.message p {
+  margin: 4px 0;
+  user-select: text;
+}
+
+.text-button {
+  color: var(--ice);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.text-button:hover {
+  background: var(--panel);
+}
+
+/* ---- Now playing ---- */
+
+/* The stitch: 4px dash, 3px gap. */
+.stitch {
+  height: 1px;
+  margin-top: 8px;
+  background: repeating-linear-gradient(90deg, var(--stitch) 0 4px, transparent 4px 7px);
+}
+
+#now .bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+#now .art {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--panel);
+  object-fit: cover;
+  flex: none;
+}
+
+.player-error {
+  margin: 0;
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  user-select: text;
+}
+
+#now .icon {
+  margin-left: -8px;
+}

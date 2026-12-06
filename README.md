@@ -19,6 +19,16 @@ keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -sto
 
 For screenshots, `adb shell am start -n com.peterhull.shelf/.MainActivity --ez demo true` shows a made-up library (`false` to turn off).
 
+## On a computer in the browser
+
+`web/` is the same library in a browser tab. Spotify's Web Playback SDK makes the tab itself the player, so no Spotify app is needed.
+
+1. In your Spotify developer app's settings, add the redirect URI `http://127.0.0.1:8888/` and tick **Web Playback SDK**.
+2. With `spotify.clientId` in `local.properties`, run `web/serve.sh`. It opens `http://127.0.0.1:8888/` in your browser (Chrome works best).
+3. Optional: in Chrome, choose ⋮ › Cast, save and share › Install page as app… to get a Dock icon and its own window. Once installed, it opens even when `serve.sh` isn't running.
+
+Music stops when the tab or window closes. Keys: `/` search, space play/pause, ← → pages, Esc back.
+
 ## Licence
 
 [AGPL-3.0](LICENSE). Not affiliated with Spotify.

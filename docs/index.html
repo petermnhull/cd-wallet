@@ -6,7 +6,7 @@
     <title>CD Wallet</title>
     <meta
       name="description"
-      content="A minimal Android player for your Spotify library: search, album art and play. No feed, podcasts or recommendations."
+      content="A minimal player for your Spotify library on Android and Mac: search, album art and play. No feed, podcasts or recommendations."
     />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#141518" />
@@ -170,12 +170,16 @@
         gap: 1rem;
         margin: 0;
       }
-      .shots img {
+      .shots img,
+      .shot img {
         display: block;
         width: 100%;
         height: auto;
         border-radius: 14px;
         border: 1px solid rgb(255 255 255 / 0.08);
+      }
+      .shot {
+        margin: 1.5rem 0;
       }
       .caption {
         font-size: 0.85rem;
@@ -288,6 +292,7 @@
           <ul>
             <li><a href="#what">What it is</a></li>
             <li><a href="#install">Install</a></li>
+            <li><a href="#mac">Mac</a></li>
             <li><a href="#lock-screen">Lock screen</a></li>
           </ul>
         </nav>
@@ -295,8 +300,8 @@
       <div class="stitch" aria-hidden="true"></div>
 
       <main id="top">
-        <h1>Just your Spotify library on Android, without the clutter.</h1>
-        <p class="sub">Search it, tap, play. No feed, podcasts or recommendations.</p>
+        <h1>Just your Spotify library, without the clutter.</h1>
+        <p class="sub">Search it, tap, play, on Android or a Mac. No feed, podcasts or recommendations.</p>
         <div class="actions">
           <a class="button" href="#install">How to install</a>
           <a href="https://github.com/petermnhull/cd-wallet">Source on GitHub</a>
@@ -404,6 +409,41 @@
               When CD Wallet asks to send notifications, tap <em>Allow</em>.
               That’s its player on the lock screen and in the notification
               shade.
+            </li>
+          </ol>
+        </section>
+
+        <hr />
+
+        <section id="mac" aria-labelledby="mac-title">
+          <h2 id="mac-title">On a Mac</h2>
+          <p class="muted">
+            The same library in its own Chrome window. It plays the music
+            itself, so the Spotify app can stay closed.
+          </p>
+          <figure class="shot">
+            <img
+              src="screenshots/mac.jpg"
+              width="1000"
+              height="1125"
+              loading="lazy"
+              alt="CD Wallet in a Mac window: the Albums tab with ten albums and cover art, page 1 of 3, and Undertow by The Harbour Lights playing at the bottom"
+            />
+          </figure>
+          <ol class="steps">
+            <li>
+              In the Spotify developer app from step 2 above, add the redirect
+              URI <code>http://127.0.0.1:8888/</code> and tick
+              <strong>Web Playback SDK</strong>.
+            </li>
+            <li>
+              With its Client ID in <code>local.properties</code>, run
+              <code>web/serve.sh</code> from the source code.
+            </li>
+            <li>
+              In Chrome, choose ⋮ → <em>Cast, save and share</em> →
+              <em>Install page as app</em> for a Dock icon. It opens without
+              <code>serve.sh</code> from then on.
             </li>
           </ol>
         </section>
